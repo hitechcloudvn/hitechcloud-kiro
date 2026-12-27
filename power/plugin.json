@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "hitechcloud",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "HiTechCloud power for Kiro: connect your HiTechCloud account (services, VPS, domains, DNS, invoices, support tickets) through the customer MCP server with OAuth, plus Agent Skills for the User API, AI Hub, CLI and SDKs.",
   "author": {
     "name": "HiTechCloud Developers",
