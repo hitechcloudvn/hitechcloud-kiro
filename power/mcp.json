@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
+  "mcpServers": {
+    "hitechcloud": {
+      "type": "streamable-http",
+      "url": "https://mcp.hitechcloud.vn/mcp",
+      "extensions": {
+        "dev.kiro": {
+          "oauthScopes": ["services:read", "billing:read", "domains:read", "dns:read", "tickets:read", "account:read"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hitechcloud": {
+      "url": "https://mcp.hitechcloud.vn/mcp",
+      "oauthScopes": ["services:read", "billing:read", "domains:read", "dns:read", "tickets:read", "account:read"]
+    }
+  }
+}

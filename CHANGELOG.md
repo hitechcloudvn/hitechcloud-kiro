@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-27
+
+### Added
+
+1. Kiro power `hitechcloud` (Agent Plugins format): customer MCP server `https://mcp.hitechcloud.vn/mcp`
+   (OAuth, read scopes), instructions, safety steering, nine skills from hitechcloud-skills v0.1.1.
+2. Read-only Kiro CLI agent `hitechcloud-reviewer`, MCP config examples (OAuth and token) and an
+   install script.
+3. Amazon Q Developer IDE `mcp.json` with end-of-support notes.
+4. CI: Agent Plugins schema validation, install test with the official Kiro CLI, skills sync check,
+   gitleaks and public-content scan. Release workflow.
+
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-kiro/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/hitechcloudvn/hitechcloud-kiro/releases/tag/v0.1.0
