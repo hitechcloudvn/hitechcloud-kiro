@@ -1,0 +1,106 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Power manifest (Agent Plugins schemas), agent and examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: python -m pip install --disable-pip-version-check jsonschema ruff
+      - name: Repository checks
+        run: python -I scripts/check_repo.py
+      - name: Ruff
+        run: |
+          ruff check scripts
+          ruff format --check scripts
+      - name: Shell syntax
+        run: sh -n scripts/install.sh
+
+  kiro-cli:
+    name: Install the power with Kiro CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Kiro CLI (official installer, isolated HOME)
+        run: |
+          export HOME="$(mktemp -d)"
+          echo "KIRO_HOME=$HOME" >> "$GITHUB_ENV"
+          curl -fsSL -o /tmp/kiro-install.sh https://cli.kiro.dev/install
+          bash /tmp/kiro-install.sh --no-modify-path
+          "$HOME/.local/bin/kiro-cli" --version
+      - name: powers install (no sign-in needed)
+        run: |
+          export HOME="$KIRO_HOME"
+          "$HOME/.local/bin/kiro-cli" powers install "$GITHUB_WORKSPACE/power" | tee install.log
+          grep -q 'Installed power "hitechcloud"' install.log
+          test -f "$HOME/.kiro/powers/installed/hitechcloud/mcp.json"
+          test -f "$HOME/.kiro/powers/installed/hitechcloud/dev.kiro/steering/hitechcloud-safety.md"
+          "$HOME/.local/bin/kiro-cli" powers uninstall hitechcloud
+      - name: MCP endpoint answers 401 with OAuth metadata
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST https://mcp.hitechcloud.vn/mcp \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}')
+          test "$code" = 401
+          curl -sf https://mcp.hitechcloud.vn/.well-known/oauth-protected-resource | grep -q '"authorization_servers"'
+
+  public-content:
+    name: Secret and public-content scan
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: HiTechCloud public-content rules
+        run: python -I scripts/scan_public.py
+
+      - name: Install gitleaks
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "${archive}" "${base}/${archive}"
+          curl -sSfL -o checksums.txt "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " ${archive}$" checksums.txt | sha256sum -c -
+          tar -xzf "${archive}" gitleaks
+          rm "${archive}" checksums.txt
+
+      - name: gitleaks (history and working tree)
+        run: |
+          ./gitleaks git --no-banner --redact --verbose .
+          ./gitleaks dir --no-banner --redact --verbose .
+
+  skills:
+    name: Vendored skills match hitechcloud-skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Agent Skills reference validator
+        run: python -m pip install --disable-pip-version-check skills-ref
+      - name: Compare with the pinned upstream tag
+        run: python -I scripts/sync_skills.py --check
+      - name: Validate each skill
+        run: |
+          dest=$(python -c "import json; d=json.load(open('skills.lock'))['dest']; print(d if isinstance(d,str) else d[0])")
+          for dir in "$dest"/*/; do agentskills validate "$dir"; done
