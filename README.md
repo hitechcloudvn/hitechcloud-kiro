@@ -1,12 +1,20 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud for Kiro and Amazon Q: A Kiro power that opens your HiTechCloud account to the agent, read scopes first"></p>
 
-# HiTechCloud for Kiro (and Amazon Q Developer)
+# HiTechCloud for Kiro and Amazon Q
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-kiro/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-kiro/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-Connect [Kiro](https://kiro.dev) (IDE and CLI) to your [HiTechCloud](https://hitechcloud.vn) account through
-the customer MCP server `https://mcp.hitechcloud.vn/mcp` (Streamable HTTP, OAuth 2.1 with PKCE).
+Connect [Kiro](https://kiro.dev) (IDE and CLI) to your [HiTechCloud](https://hitechcloud.vn) account through the customer MCP server `https://mcp.hitechcloud.vn/mcp` (Streamable HTTP, OAuth 2.1 with PKCE). The main piece is a power that activates when you talk about hosting, VPS, domains, DNS, invoices or tickets. A small folder covers people who still use the Amazon Q Developer IDE plugin.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-kiro-en.pptx), [PDF](docs/presentation/hitechcloud-kiro-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What is included: Power hitechcloud; Reviewer agent; MCP configurations; Amazon Q config"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Install the power → Sign in → Mention your task → Review and approve"></p>
+
+## What is in the repository
 
 Amazon Q Developer CLI became Kiro CLI, and AWS ends support for the Amazon Q Developer IDE plugins on
 30 April 2027 (new sign-ups closed in May 2026). Kiro is the main target here; a small
@@ -27,7 +35,7 @@ The power uses the [Agent Plugins](https://agent-plugins.org) format Kiro recomm
 2. `mcp.json`: the HiTechCloud MCP server, OAuth, no secrets.
 3. `dev.kiro/INSTRUCTIONS.md` and the steering file `dev.kiro/steering/hitechcloud-safety.md` with the
    confirmation and untrusted-data rules.
-4. `skills/`: the nine official [HiTechCloud Agent Skills](https://github.com/hitechcloudvn/hitechcloud-skills),
+4. `skills/`: the 52 official [HiTechCloud Agent Skills](https://github.com/hitechcloudvn/hitechcloud-skills),
    copied unchanged.
 
 ### Install in Kiro IDE
@@ -86,6 +94,9 @@ browser to sign in. Or copy [`amazon-q/mcp.json`](amazon-q/mcp.json) to `~/.aws/
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-kiro/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-kiro/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python -m pip install jsonschema ruff
 python -I scripts/check_repo.py           # Agent Plugins schemas, Kiro fields, examples
@@ -98,4 +109,10 @@ so agent files are checked against the documented fields instead.
 
 Docs: https://developers.hitechcloud.vn/ket-noi-mcp · https://developers.hitechcloud.vn/mcp-khach-hang
 
-License: [MIT](LICENSE)
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

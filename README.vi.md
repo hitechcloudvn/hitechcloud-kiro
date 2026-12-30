@@ -1,12 +1,20 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud cho Kiro và Amazon Q: Power cho Kiro để agent đọc tài khoản HiTechCloud, mặc định quyền đọc"></p>
 
-# HiTechCloud cho Kiro (và Amazon Q Developer)
+# HiTechCloud cho Kiro và Amazon Q
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-kiro/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-kiro/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-Kết nối [Kiro](https://kiro.dev) (IDE và CLI) với tài khoản [HiTechCloud](https://hitechcloud.vn) qua MCP
-khách hàng `https://mcp.hitechcloud.vn/mcp` (Streamable HTTP, OAuth 2.1 + PKCE).
+Kết nối [Kiro](https://kiro.dev) (IDE và CLI) với tài khoản [HiTechCloud](https://hitechcloud.vn) qua MCP khách hàng `https://mcp.hitechcloud.vn/mcp` (Streamable HTTP, OAuth 2.1 kèm PKCE). Phần chính là một power tự bật khi bạn nhắc tới hosting, VPS, tên miền, DNS, hoá đơn hay ticket. Repo có thêm một thư mục nhỏ cho người còn dùng plugin Amazon Q Developer trong IDE.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-kiro-vi.pptx), [PDF](docs/presentation/hitechcloud-kiro-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Có sẵn những gì: Power hitechcloud; Agent rà soát; Cấu hình MCP; Cấu hình Amazon Q"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Cài power → Đăng nhập → Nêu việc cần làm → Xem và duyệt"></p>
+
+## Trong repo có gì
 
 Amazon Q Developer CLI đã đổi thành Kiro CLI, và AWS ngừng hỗ trợ plugin IDE Amazon Q Developer ngày
 30/04/2027 (đóng đăng ký mới từ tháng 5/2026). Repo nhắm Kiro là chính; thư mục [`amazon-q/`](amazon-q)
@@ -27,7 +35,7 @@ Power theo định dạng [Agent Plugins](https://agent-plugins.org) mà Kiro kh
 2. `mcp.json`: MCP HiTechCloud, OAuth, không chứa bí mật.
 3. `dev.kiro/INSTRUCTIONS.md` và steering `dev.kiro/steering/hitechcloud-safety.md` chứa quy tắc xác nhận
    và quy tắc dữ liệu không tin cậy.
-4. `skills/`: 9 skill chính thức từ [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills),
+4. `skills/`: 52 skill chính thức từ [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills),
    chép nguyên.
 
 ### Cài trong Kiro IDE
@@ -86,6 +94,9 @@ trình duyệt để đăng nhập. Hoặc chép [`amazon-q/mcp.json`](amazon-q/
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-kiro/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-kiro/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ```bash
 python -m pip install jsonschema ruff
 python -I scripts/check_repo.py           # schema Agent Plugins, trường Kiro, mẫu
@@ -98,4 +109,10 @@ kiểm theo các trường trong tài liệu.
 
 Tài liệu: https://developers.hitechcloud.vn/ket-noi-mcp · https://developers.hitechcloud.vn/mcp-khach-hang
 
-Giấy phép: [MIT](LICENSE)
+## Giấy phép
+
+MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
